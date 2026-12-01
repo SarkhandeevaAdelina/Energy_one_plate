@@ -1,0 +1,47 @@
+﻿<UserControl x:Class="Diffraction.WpfPrototype.Views.HelpView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel MaxWidth="900" HorizontalAlignment="Left">
+            <TextBlock FontSize="18" FontWeight="SemiBold" Text="Справка" />
+            <TextBlock Margin="0,4,0,14" Style="{StaticResource CaptionStyle}" Text="Определения входных параметров и правила чтения энергетических результатов." />
+
+            <Border Style="{StaticResource PanelBorderStyle}" Padding="16">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource SectionTitleStyle}" Text="Параметры задачи" />
+                    <TextBlock Margin="0,10,0,0" TextWrapping="Wrap" Text="λ — длина волны в мкм; θ — угол от нормали к пластине (0° — нормальное падение); α₁ и β₁ — границы пластины в мкм; N — число коэффициентов; δ — толщина скин-слоя в мкм." />
+                    <TextBlock Margin="0,8,0,0" Text="xL, xR, yDn и yUp задают только область построения поля и не должны изменять энергетический баланс пластины." />
+                    <TextBlock Margin="0,8,0,0" TextWrapping="Wrap" Text="При δ > 0 ток J(τ) = Σ c_n P_n(τ) разлагается по полиномам Лежандра без веса. Для PEC (δ = 0): J(τ) = Σ c_n T_n(τ)/√(1−τ²), взвешенный базис Чебышёва. n = 0…N−1; τ — локальная координата на пластине от −1 до 1. В серии, включающей δ = 0, базис меняется; коэффициенты разных базисов напрямую не сопоставляются." />
+                </StackPanel>
+            </Border>
+
+            <Border Margin="0,12,0,0" Style="{StaticResource PanelBorderStyle}" Padding="16">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource SectionTitleStyle}" Text="Энергетические показатели" />
+                    <TextBlock Margin="0,10,0,0" TextWrapping="Wrap" Text="R_scat и T_scat — потоки рассеянного поля назад и вперёд, A_J — джоулево поглощение в пластине. Эти три диагностические величины нельзя напрямую трактовать как обычные коэффициенты R, T и A." />
+                    <TextBlock Margin="0,8,0,0" TextWrapping="Wrap" Text="Eref и Etr здесь — рассеяние вверх и вниз, а не полное прохождение. Все доли в % от P_ext, независимо рассчитанной энергии, извлечённой из падающей волны. Сумма = Eref + Etr + Eabs; дисбаланс = |100 − сумма|. Равенство потоков проверяется по отдельным интегралам." />
+                    <TextBlock Margin="0,8,0,0" TextWrapping="Wrap" Text="Дополнительная проверка полного поля использует баланс на пластине: R + T + A + X = I_plate. Все её столбцы выражены в процентах от падающего потока через саму пластину. R — поток рассеянного поля на входной стороне, T — полный знаковый поток на обратной стороне, A — поглощение по току, X — интерференционный поток на входной стороне." />
+                    <TextBlock Margin="0,8,0,0" TextWrapping="Wrap" Text="X = ½ Re ∫ (E_inc × H_scat* + E_scat × H_inc*) · n ds. Он интегрируется по полям независимо, а не вычисляется как остаток до 100%. Ошибка ЗСЭ = |R + T + A + X − I_plate| / I_plate. При недостаточном числе коэффициентов ошибка остаётся видимой." />
+                    <TextBlock Margin="0,8,0,0" TextWrapping="Wrap" Text="Графики показывают сечения C_back, C_forward, C_abs и C_ext в мкм. Отдельная проверка оптической теоремы сравнивает сумму рассеяния и поглощения с независимо рассчитанной экстинкцией. Проценты относительно геометрического потока I_plate не являются вероятностями и могут превышать 100%." />
+                    <TextBlock Margin="0,8,0,0" TextWrapping="Wrap" Text="Проверяются обе невязки: локальная — относительно I_plate, оптической теоремы P_ext = P_scat + P_abs — относительно P_ext. Статус «В допуске» требует, чтобы каждая не превышала 2%." />
+                </StackPanel>
+            </Border>
+
+            <Border Margin="0,12,0,0" Style="{StaticResource PanelBorderStyle}" Padding="16">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource SectionTitleStyle}" Text="Потоки сверху и снизу" />
+                    <TextBlock Margin="0,10,0,0" TextWrapping="Wrap" Text="В таблице сравнения R_scat и T_scat — независимо проинтегрированные потоки рассеянного поля в верхнее и нижнее полупространства. Для рассматриваемого плоского токового листа в одинаковой среде с обеих сторон они равны по симметрии. Это равенство не относится к полному полю: в него входит падающая волна." />
+                    <TextBlock Margin="0,8,0,0" TextWrapping="Wrap" Text="Отрицательный T в основном балансе означает обратное направление полного потока через конечный участок поверхности. Он не заменяется модулем или нулём. Для идеального проводника полное прохождение через саму пластину равно нулю; небольшое ненулевое значение показывает численную погрешность решения." />
+                </StackPanel>
+            </Border>
+            <Border Margin="0,12,0,0" Style="{StaticResource PanelBorderStyle}" Padding="16">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource SectionTitleStyle}" Text="Модель тонкого листа и проверка" />
+                    <TextBlock Margin="0,10,0,0" TextWrapping="Wrap" Text="Лист несёт электрический поверхностный ток. Касательное электрическое поле непрерывно; скачок магнитного поля задаёт ток. В расчёте используется заданный закон Z_s = (1 + i) ω μ₀ δ / 2. Это параметризация импеданса листа; она не является выводом свойств металлической плёнки заданной физической толщины." />
+                    <TextBlock Margin="0,8,0,0" TextWrapping="Wrap" Text="Для конечной полосы баланс рассеяния и поглощения проверяется через оптическую теорему: Shapoval et al., Integral Equation Analysis of Plane Wave Scattering by Coplanar Graphene-Strip Gratings in the THz Range, раздел III.A, https://arxiv.org/abs/1305.5172. Параметры графена в программу не переносятся." />
+                    <TextBlock Margin="0,8,0,0" TextWrapping="Wrap" Text="Контрольный предел бесконечного листа: Tassin et al., Effective material parameter retrieval for thin sheets, формулы (11)–(12), https://arxiv.org/abs/1209.5877. При нормальном падении и вещественном Z_s = Z₀ / 2 полное отражение и прохождение составляют по 25%, поглощение — 50%. Это специальный режим бесконечного листа, а не результат для конечной полосы при любых δ и θ." />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

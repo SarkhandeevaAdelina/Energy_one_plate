@@ -1,0 +1,31 @@
+<UserControl x:Class="Diffraction.WpfPrototype.Views.AboutView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+    <StackPanel MaxWidth="760" HorizontalAlignment="Stretch">
+        <TextBlock FontSize="18" FontWeight="SemiBold" Text="О программе" />
+        <TextBlock Margin="0,4,0,16" Style="{StaticResource CaptionStyle}" Text="Решатель дифракции электромагнитной волны на тонкой пластине." />
+        <Border Style="{StaticResource PanelBorderStyle}" Padding="18">
+            <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="180" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <TextBlock FontWeight="SemiBold" Text="Версия интерфейса" />
+                <TextBlock Grid.Column="1" Text="WPF 1.0 — одна пластина" />
+                <TextBlock Grid.Row="1" Margin="0,10,0,0" FontWeight="SemiBold" Text="Платформа" />
+                <TextBlock Grid.Row="1" Grid.Column="1" Margin="0,10,0,0" Text="C# / WPF / .NET 9" />
+                <TextBlock Grid.Row="2" Margin="0,10,0,0" FontWeight="SemiBold" Text="Текущий расчётный код" />
+                <TextBlock Grid.Row="2" Grid.Column="1" Margin="0,10,0,0" Text="Diffraction.Core, C#; режим одной пластины выполняется на CPU" />
+                <TextBlock Grid.Row="3" Margin="0,10,0,0" FontWeight="SemiBold" Text="Модель" />
+                <TextBlock Grid.Row="3" Grid.Column="1" Margin="0,10,0,0" Text="Тонкий лист с импедансным граничным условием" />
+                <TextBlock Grid.Row="4" Margin="0,10,0,0" FontWeight="SemiBold" Text="Методы" />
+                <TextBlock Grid.Row="4" Grid.Column="1" Margin="0,10,0,0" Text="Коллокация и метод Галеркина. δ > 0: Лежандр P_n; PEC: Чебышёв T_n/√(1−τ²)." TextWrapping="Wrap" />
+                <TextBlock Grid.Row="5" Margin="0,10,0,0" FontWeight="SemiBold" Text="Статус" />
+                <TextBlock Grid.Row="5" Grid.Column="1" Margin="0,10,0,0" Foreground="{StaticResource SuccessBrush}" Text="Параметры, поля, коэффициенты и диагностика вычисляются Diffraction.Core" />
+            </Grid>
+        </Border>
+    </StackPanel>
+    </ScrollViewer>
+</UserControl>
